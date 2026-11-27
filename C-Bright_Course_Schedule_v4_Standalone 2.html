@@ -1,0 +1,835 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102a53">
+  <title>C-Bright | จัดตารางเรียนทั้งคอร์ส</title>
+  <style>
+@import url('https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Prompt:wght@400;500;600;700&display=swap');
+:root{--navy:#102a53;--navy2:#173967;--blue:#2667d8;--blueLight:#eaf2ff;--bg:#f3f6fb;--ink:#1c314d;--textmuted:#657790;--line:#dfE7f1;--red:#b42318;--green:#15803d;--radius:16px}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Noto Sans Thai","Segoe UI",Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #8cbbff;outline-offset:2px}h1,h2,h3,p{margin-top:0}h1{font-size:27px;line-height:1.3;margin-bottom:4px}h2{font-size:19px}small{font-size:12px}section[hidden],div[hidden],button[hidden],aside[hidden]{display:none!important}.site-header{background:linear-gradient(110deg,#0c2142,#173c75);color:#fff;border-bottom:3px solid #4a88ec}.header-inner{max-width:1460px;margin:auto;padding:17px 25px;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{display:flex;align-items:center;gap:13px}.brand-symbol{width:49px;height:49px;background:#fff;color:var(--navy);border-radius:13px;font-size:30px;line-height:49px;text-align:center;font-weight:900;position:relative;letter-spacing:-3px}.brand-symbol span{font-size:8px;position:absolute;bottom:-11px;right:11px;color:#3b7ee7;letter-spacing:0}.brand strong{display:block;font-size:17px;letter-spacing:.05em}.brand strong span{font-weight:500}.brand small{display:block;opacity:.73;letter-spacing:.035em}.header-tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.local-label{font-size:12px;color:#d0deec;padding-right:8px}.local-dot{display:inline-block;background:#5fdfae;width:7px;height:7px;border-radius:50%;margin-right:5px}.btn{border:1px solid var(--line);border-radius:9px;padding:9px 13px;background:#fff;color:var(--ink);font-weight:650;white-space:nowrap;transition:background .15s}.btn:hover:not(:disabled){filter:brightness(.96)}.btn-primary{background:var(--blue);color:#fff;border-color:var(--blue)}.btn-outline-light{background:transparent;border-color:#7591b7;color:#fff}.btn-outline{background:#fff;border-color:#bcd0ec;color:#24519c}.btn-quiet{background:#f6f8fc}.btn-small{padding:7px 10px;font-size:12px}.btn-danger{border-color:#f4cac7;background:#fff1f0;color:var(--red)}.btn-icon{padding:5px 13px;font-size:23px;line-height:1.15}.shell{max-width:1460px;margin:auto;padding:22px 25px 42px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:23px;border-bottom:1px solid var(--line)}.tab{padding:11px 17px;border:0;background:transparent;color:#647793;font-weight:700;border-bottom:3px solid transparent;margin-bottom:-1px}.tab.active{color:#164b9c;border-color:#246bdf}.top-intro{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap;margin-bottom:19px}.eyebrow{color:#3c73b7;font-size:11px;font-weight:850;letter-spacing:.1em;margin-bottom:5px}.subhead{color:var(--textmuted);margin:0}.chip{display:inline-block;border-radius:20px;font-weight:750;font-size:12px;padding:7px 12px}.chip-blue{background:#e2eeff;color:#245ba9}.kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:18px}.kpi{padding:17px 20px;background:#fff;border:1px solid var(--line);box-shadow:0 4px 17px #183e7310;border-radius:var(--radius)}.kpi span,.kpi small{display:block;color:#71809a}.kpi strong{display:block;font-size:31px;line-height:1.35;padding:3px 0}.kpi:nth-child(2) strong{color:#2566d0}.kpi:nth-child(3) strong{color:#199568}.kpi:nth-child(4) strong{color:#bb5828}.panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:0 4px 18px #133a6b0a}.calendar-panel{padding:19px}.panel-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:17px}.month-control{display:flex;align-items:center;gap:8px}.month-control strong{min-width:160px;text-align:center;font-size:16px}.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.toolbar-right select,.toolbar-right input{max-width:210px}.toggle{border:1px solid var(--line);border-radius:9px;display:flex;overflow:hidden}.toggle button{border:0;background:#fff;padding:8px 12px}.toggle button.active{color:#1b5db9;background:#e8f1ff;font-weight:750}input,select,textarea{background:white;color:var(--ink);border:1px solid #d0dcea;padding:9px 11px;border-radius:9px;min-width:0}input::placeholder,textarea::placeholder{color:#98a4b7}.weekday-row,.calendar-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}.weekday-row div{text-align:center;color:#60738f;padding:11px 0;font-size:12px;font-weight:750}.calendar-grid{border-left:1px solid var(--line);border-top:1px solid var(--line)}.calendar-day{background:#fff;border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:6px;min-height:116px;min-width:0}.calendar-day.other-month{background:#f9fbfe}.calendar-day.today{background:#f1f6ff}.day-head{display:flex;justify-content:space-between;align-items:center;height:25px;margin-bottom:5px}.day-head b{font-size:12px;padding:3px 6px}.today .day-head b{border-radius:20px;background:var(--blue);color:#fff}.add-day{border:0;background:transparent;color:#90a3c0;font-size:18px}.cal-event{border:0;border-left:3px solid var(--accent);background:var(--accentBg);border-radius:6px;margin:3px 0;width:100%;padding:5px 6px;text-align:left;font-size:11px;line-height:1.4;color:#264365;display:block}.cal-event b,.cal-event small{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.cal-event small{color:#5a708b}.cal-event.cancelled{opacity:.55;text-decoration:line-through}.extra-events{color:#245ca4;font-size:11px;background:transparent;border:0;padding:3px}.legend{display:flex;flex-wrap:wrap;gap:13px;color:#657891;font-size:12px;padding:17px 3px 0}.color-dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px}.table-scroll{overflow-x:auto}.data-table{width:100%;border-collapse:collapse;font-size:13px}.data-table th{text-align:left;background:#f3f7fd;padding:12px 13px;color:#546a86;font-size:12px;white-space:nowrap}.data-table td{padding:11px 13px;border-bottom:1px solid #e9eef6;vertical-align:middle}.data-table tbody tr:hover{background:#fafcff}.data-table td:last-child{white-space:nowrap}.status{display:inline-block;border-radius:50px;padding:3px 9px;background:#eaf2ff;color:#275da8;font-size:11px;font-weight:700;white-space:nowrap}.status.done{color:#147d55;background:#e6f7ee}.status.teacher_cancelled,.status.student_cancelled{background:#fff0e4;color:#ad5b23}.tiny-action{border:1px solid #d6e0ee;background:white;padding:6px 9px;border-radius:7px;color:#2456a1;font-size:12px}.bottom-note{font-size:12px;color:#8491a3;margin-top:18px}.planner-layout{display:grid;grid-template-columns:280px minmax(0,1fr);gap:15px;align-items:start}.course-sidebar{padding:15px}.sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 15px}.sidebar-heading h2{font-size:17px;margin:0}.sidebar-heading small{color:#76869d}.course-list{display:flex;flex-direction:column;gap:9px}.course-item{border:1px solid #e1e9f3;border-radius:11px;background:white;padding:12px;text-align:left;width:100%;color:var(--ink)}.course-item.active{border-color:#7ca8eb;background:#eff5ff;box-shadow:inset 3px 0 #2c6bd1}.course-item-head{display:flex;justify-content:space-between;gap:8px;align-items:start}.course-item-title{font-size:14px;font-weight:800;overflow-wrap:anywhere}.course-item small{display:block;color:#74839c;margin:3px 0 8px}.progress-bar{height:6px;background:#e6edf7;border-radius:20px;overflow:hidden}.progress-bar span{height:100%;background:#3278d7;display:block;border-radius:20px}.course-item-foot{display:flex;justify-content:space-between;color:#64768d;font-size:11px;margin-top:5px}.course-detail{padding:22px;min-width:0}.empty-state{text-align:center;padding:70px 25px;max-width:600px;margin:auto;color:#677990}.empty-state h2{color:#24426a;margin:13px 0 8px}.empty-state p{margin-bottom:20px}.empty-icon{border-radius:20px;background:#e9f1ff;width:80px;height:80px;display:grid;place-items:center;color:#2b65c1;font-size:42px;margin:auto}.detail-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:15px}.detail-title{margin:5px 0 3px;font-size:25px}.detail-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.09em;font-weight:800;color:#3774bd}.detail-meta{color:#71839a;font-size:13px}.detail-actions{display:flex;gap:7px;flex-wrap:wrap}.summary-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:21px 0 12px}.summary-box{padding:15px;border:1px solid #e3eaf3;background:#f9fbff;border-radius:12px}.summary-box span{display:block;color:#71839b;font-size:12px}.summary-box b{font-size:24px;display:block;margin-top:3px}.summary-box b.emphasis{color:#2266c6}.summary-box b.success{color:#147e57}.summary-box b.warning{color:#ae6127}.overall-progress{display:flex;align-items:center;gap:13px;margin-bottom:19px}.overall-progress .progress-bar{flex:1;height:9px}.overall-progress small{color:#667b95;white-space:nowrap}.detail-divider{border:0;border-top:1px solid #e4ecf5;margin:19px 0}.session-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:13px}.session-heading h3{margin:0;font-size:17px}.session-heading p{color:#71829a;margin:2px 0 0;font-size:12px}.session-actions{display:flex;gap:8px;flex-wrap:wrap}.session-table .data-table th,.session-table .data-table td{padding:11px 9px}.table-empty{padding:36px 12px!important;color:#7889a0;text-align:center}.course-description{font-size:13px;color:#667c96;margin:14px 0 0}.modal{border:0;padding:0;border-radius:17px;width:min(640px,calc(100vw - 24px));max-height:min(90vh,900px);box-shadow:0 25px 85px #0e25494a}.wide-modal{width:min(710px,calc(100vw - 24px))}dialog::backdrop{background:#071936ad}.modal-header{padding:18px 23px;color:white;background:#132f59;display:flex;justify-content:space-between;gap:15px}.modal-header p{margin:0;color:#91b4e8;font-size:10px;font-weight:800;letter-spacing:.13em}.modal-header h2{font-size:20px;margin:2px 0 0}.close-dialog{border:0;background:none;color:#fff;font-size:27px;line-height:1}.modal-content{padding:22px 23px;max-height:62vh;overflow-y:auto}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.field{display:flex;flex-direction:column;gap:5px;min-width:0}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:760;color:#3b526f}.field input,.field select,.field textarea{width:100%}.field textarea{resize:vertical}.input-suffix{position:relative}.input-suffix input{padding-right:75px}.input-suffix span{position:absolute;right:12px;top:9px;color:#8290a1;font-size:12px}.modal-footer{padding:14px 23px;background:#f8fafd;border-top:1px solid #e4ebf5;display:flex;justify-content:flex-end;gap:9px}.footer-split{justify-content:space-between}.footer-buttons{display:flex;gap:9px;margin-left:auto}.form-error{color:#b42318;font-size:13px;margin:10px 0 0;min-height:20px}.inline-info{margin-top:13px;background:#eff5ff;color:#285ca2;padding:9px 11px;border-radius:8px;font-size:12px}.notice{background:#ecf4ff;border-left:4px solid #3881e3;padding:12px 14px;border-radius:7px;margin-bottom:16px}.notice strong{color:#1b4f9a}.notice p{color:#5f7392;margin:2px 0 0;font-size:12px}.day-picker{display:flex;gap:7px;flex-wrap:wrap}.day-picker label{background:#f5f8fd;border:1px solid #d9e3f0;border-radius:9px;padding:8px 10px;white-space:nowrap;font-weight:600;cursor:pointer}.day-picker input{accent-color:#2b69d2}.preview-panel{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-top:19px;padding:12px;border-radius:10px;border:1px solid #e1e9f2}.preview-panel strong{font-size:13px}.preview-panel p{font-size:12px;color:#71829c;margin:3px 0 0}.preview-result{margin-top:10px;font-size:13px}.preview-result:not(:empty){border:1px solid #e2e9f4;border-radius:10px;background:#f9fbff;padding:12px}.preview-result.error{background:#fff5f4;border-color:#f7cbc8;color:#9a3b33}.preview-result.success{background:#f0faf5;border-color:#bde8ce;color:#176d48}.preview-result ul{padding-left:21px;margin:6px 0 0}.toast{position:fixed;right:20px;bottom:20px;background:#173967;color:#fff;padding:12px 18px;border-radius:10px;box-shadow:0 10px 34px #0f2f5460;opacity:0;transform:translateY(10px);transition:opacity .15s,transform .15s;pointer-events:none;z-index:20;max-width:420px;font-size:13px}.toast.show{opacity:1;transform:translateY(0)}@media(max-width:1150px){.planner-layout{grid-template-columns:245px minmax(0,1fr)}.summary-grid{grid-template-columns:repeat(2,1fr)}.toolbar-right{width:100%}.header-inner{padding:15px}.shell{padding:18px 15px}}@media(max-width:780px){.planner-layout{display:flex;flex-direction:column}.course-sidebar,.course-detail{width:100%}.course-list{flex-direction:row;overflow:auto}.course-item{min-width:218px}.header-inner{align-items:flex-start;flex-direction:column}.kpi-grid{grid-template-columns:repeat(2,1fr)}.calendar-day{min-height:90px;padding:4px}.cal-event{padding:3px;font-size:10px}.cal-event small{display:none}.weekday-row div{font-size:10px}.month-control strong{min-width:122px}.calendar-panel{padding:11px}}@media(max-width:510px){.shell{padding:15px 10px}.brand strong{font-size:14px}.brand strong span{display:block;font-size:11px}.brand-symbol{flex:none}.local-label{display:none}.tab{font-size:12px;padding:9px 10px}.tab span{display:inline}.top-intro h1{font-size:22px}.kpi{padding:11px}.kpi strong{font-size:23px}.kpi span{font-size:12px}.kpi small{font-size:10px}.toolbar-right input{width:100%;max-width:100%;flex:1}.toolbar-right select{flex:1;max-width:unset}.calendar-day{min-height:68px;padding:2px}.cal-event{font-size:9px}.cal-event b{white-space:normal;line-height:1.25}.day-head b{padding:0 4px}.add-day{display:none}.course-detail{padding:14px}.detail-title{font-size:21px}.detail-actions{width:100%}.summary-box{padding:11px}.summary-box b{font-size:20px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.modal-content{padding:15px}.modal-footer{padding:11px 15px}.preview-panel{flex-wrap:wrap}.overall-progress{flex-wrap:wrap}}
+
+/* v3: Canva-inspired, license-safe typography (Figtree + Prompt, with offline fallbacks).
+   Canva Sans is proprietary and is intentionally not bundled or retrieved. */
+:root{--navy:#102a53;--blue:#286cd5;--ink:#1b3153;--line:#d7e3f1;--bg:#f3f7fc}
+body{font-family:'Figtree','Prompt','Noto Sans Thai','Segoe UI',Tahoma,sans-serif;font-size:14px;line-height:1.65}
+button,input,select,textarea{font-family:inherit}
+h1,h2,h3,.detail-title,.course-item-title,.summary-box b{letter-spacing:-.02em}
+.site-header .brand strong{letter-spacing:.025em;line-height:1.2}
+.site-header .brand strong span{font-weight:600}
+.course-detail{padding:0;overflow:hidden}
+.overview-hero{padding:27px 27px 22px;background:linear-gradient(125deg,#ffffff 35%,#f0f6ff 100%);border-bottom:1px solid #dce8f5}
+.overview-heading{display:flex;align-items:start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.overview-kicker{color:#3572bd;letter-spacing:.13em;font-weight:800;font-size:11px;text-transform:uppercase;display:flex;align-items:center;gap:10px;margin:0 0 7px}
+.overview-kicker:before{content:'';width:24px;height:3px;border-radius:3px;background:#3d83e5}
+.overview-title{margin:0;font-size:clamp(24px,3vw,33px);font-weight:800;color:#17375e;line-height:1.25}
+.overview-subtitle{font-size:14px;color:#6b7e98;margin:6px 0 0}
+.overview-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:22px}
+.overview-fact{border:1px solid #dfebf8;background:#fff;border-radius:11px;padding:11px 14px;min-width:0;box-shadow:0 2px 8px #16467508}
+.overview-fact-label{display:block;font-size:11px;color:#7587a0;margin-bottom:3px}
+.overview-fact-value{display:block;color:#1c3e6b;font-size:14px;font-weight:750;overflow-wrap:anywhere}
+.overview-body{padding:23px 27px 27px}
+.overview-section-name{font-size:12px;color:#657c9a;letter-spacing:.03em;font-weight:700;margin-bottom:8px}
+.overview-body .summary-grid{margin:0 0 14px}
+.overview-body .overall-progress{margin:0 0 22px}
+.overview-body .session-heading{padding-top:20px;border-top:1px solid #e3ebf4}
+.overview-body .session-heading h3{font-size:18px;font-weight:800}
+.overview-body .session-heading p{font-size:13px}
+.summary-box{background:#fff;border-color:#d9e6f5;box-shadow:0 2px 9px #153b6710}
+.summary-box span{line-height:1.4}
+.summary-box b{font-size:26px}
+.course-item{border-radius:12px;transition:border-color .12s, background .12s}
+.course-item.active{background:#eaf3ff;border-color:#80adeb}
+.session-table{border:1px solid #ccdaeb;border-radius:11px;overflow:auto}
+.session-table .data-table{border-collapse:separate;border-spacing:0;min-width:1040px;width:100%}
+.session-table .data-table th{background:#eaf1fa;color:#254b7b;font-size:12px;font-weight:800;border-right:1px solid #d2e0ef;border-bottom:2px solid #b8cae3;padding:13px 11px}
+.session-table .data-table td{border-right:1px solid #d9e4f1;border-bottom:1px solid #d9e4f1;padding:12px 11px;font-size:13px;line-height:1.5}
+.session-table .data-table tr:nth-child(even) td{background:#f8fbff}
+.session-table .data-table tr:last-child td{border-bottom:none}
+.session-table .data-table th:last-child,.session-table .data-table td:last-child{border-right:none}
+.session-table .data-table td:nth-child(1){text-align:center;font-weight:800;color:#2d62aa;background:#f0f6ff}
+.session-table .data-table td:nth-child(4){text-align:center;font-weight:750}
+.session-table .data-table .time-range{display:inline-block;background:#eef5ff;color:#1e5597;padding:4px 8px;border-radius:6px;font-size:12px;font-weight:750;white-space:nowrap}
+.session-table .data-table .room-cell{font-weight:700;color:#285b99}
+.session-table .data-table .date-cell{white-space:nowrap}
+.session-heading .chip{vertical-align:middle;margin-left:6px}
+.day-picker{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin-top:7px}
+.day-picker .day-option{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;min-height:81px;padding:11px 3px 9px;border:1.5px solid #cfdeef;border-radius:12px;background:#f9fbfe;color:#2b4e7e;cursor:pointer;text-align:center;white-space:normal;transition:background .12s,border-color .12s,box-shadow .12s}
+.day-picker .day-option:hover{background:#eef5ff;border-color:#7ea9e8}
+.day-picker .day-option input{position:absolute;opacity:0;left:50%;top:50%;width:1px;height:1px;padding:0;margin:0;pointer-events:none}
+.day-picker .day-option:has(input:checked){background:#e2efff;border-color:#2a6dd2;box-shadow:inset 0 0 0 1px #2a6dd2,0 2px 8px #367bd125}
+.day-picker .day-option:has(input:checked):after{content:'✓';position:absolute;right:6px;top:3px;color:#fff;background:#2c70d4;border-radius:50%;font-size:9px;width:16px;height:16px;display:grid;place-items:center;line-height:1}
+.day-picker .day-option:focus-within{outline:3px solid #8cbbff;outline-offset:2px}
+.day-picker .day-name{display:block;font-weight:800;font-size:12px;line-height:1.5}
+.day-picker .day-en{display:block;font-size:10px;font-weight:700;letter-spacing:.07em;opacity:.6}
+.day-picker-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:5px}
+.day-picker-hint{color:#7490b0;font-size:11px;font-weight:500}
+.day-picker-help{font-size:11px;color:#7185a1;margin:3px 0 0}
+@media(max-width:1150px){.overview-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:780px){.overview-hero{padding:19px}.overview-body{padding:18px}.day-picker{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:510px){.overview-hero{padding:16px}.overview-body{padding:15px}.overview-facts{gap:8px}.overview-fact{padding:9px}.overview-fact-value{font-size:12px}.day-picker{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.day-picker .day-option{min-height:67px}.summary-box b{font-size:22px}}
+
+/* v4: Teacher/room availability after a lesson's actual end time */
+.availability-note{display:flex;align-items:flex-start;gap:13px;background:#effbf7;border:1px solid #bbe4d5;border-radius:12px;padding:14px 16px;margin:0 0 22px;color:#195b48}
+.availability-icon{flex:0 0 30px;height:30px;width:30px;display:grid;place-items:center;border-radius:100%;background:#197c56;color:white;font-size:18px;font-weight:800}
+.availability-note strong{font-size:13px;display:block;margin-bottom:3px}
+.availability-note p{font-size:12px;line-height:1.75;color:#416c5c;margin:0}
+.availability-guide{margin-top:16px;padding:13px 15px;border:1px solid #bfdecf;background:#f1fbf5;border-radius:10px;color:#226d50}
+.availability-guide strong{font-size:13px}
+.availability-guide p{font-size:12px;color:#4d8067;margin:3px 0 0;line-height:1.65}
+.status.elapsed{color:#955b13;background:#fff2d6;white-space:normal;line-height:1.4}
+@media(max-width:510px){.availability-note{padding:12px;gap:9px}.availability-note p{font-size:11px}}
+
+/* v4: calendar JPG export options */
+.btn-export-calendar{border-color:#9ec4fe;background:#dbeaff;color:#143e74;font-weight:800}
+.btn-export-calendar:hover:not(:disabled){background:#c3ddfc}
+@media(max-width:1000px){.header-tools .btn{white-space:normal;text-align:center}}
+@media(max-width:650px){.header-tools{width:100%;justify-content:flex-start}.header-tools .btn{flex:1 1 auto}.header-inner{flex-wrap:wrap}}
+
+</style>
+  
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand"><div class="brand-symbol" aria-hidden="true">C<span>●</span></div><div><strong>C-BRIGHT <span>LANGUAGE SCHOOL</span></strong><small>Course Schedule Management</small></div></div>
+      <div class="header-tools"><span class="local-label"><span class="local-dot"></span>บันทึกในเครื่องนี้</span><button class="btn btn-outline-light" id="exportCsv">ส่งออก CSV</button><button class="btn btn-outline-light" id="exportMonthJpg" title="ส่งออกรายเดือนแบบตารางรายการ">JPG ตารางรายเดือน</button><button class="btn btn-export-calendar" id="exportCalendarJpg" title="ส่งออกภาพปฏิทินของเดือนปัจจุบันตามตัวกรอง">▦ JPG ปฏิทิน</button><button class="btn btn-primary" id="quickAdd">+ เพิ่มคาบเรียน</button></div>
+    </div>
+  </header>
+  <main class="shell">
+    <nav class="tabs" aria-label="การนำทางหลัก"><button type="button" class="tab active" data-tab="calendar" id="calendarTab">▦ <span>ปฏิทินและคลาสเรียน</span></button><button type="button" class="tab" data-tab="planner" id="plannerTab">☷ <span>ตารางเรียนภาพรวมทั้งคอร์ส</span></button></nav>
+    <div class="top-intro"><div><p class="eyebrow">C-BRIGHT · CLASSROOM OPERATIONS</p><h1 id="pageTitle">ตารางเรียนและปฏิทิน</h1><p class="subhead" id="pageDescription">ตรวจสอบคลาสเรียนของทุกคอร์สในปฏิทินเดียว</p></div><span class="chip chip-blue" id="globalCount">0 คาบเรียน</span></div>
+
+    <section id="calendarPage">
+      <div class="kpi-grid"><div class="kpi"><span>คลาสทั้งหมดในเดือน</span><strong id="total">0</strong><small>รายการตามตัวกรอง</small></div><div class="kpi"><span>รอเรียน</span><strong id="scheduled">0</strong><small>ยังไม่ดำเนินการ</small></div><div class="kpi"><span>เรียนแล้ว</span><strong id="completed">0</strong><small>เสร็จสิ้นแล้ว</small></div><div class="kpi"><span>ยกเลิก</span><strong id="cancelled">0</strong><small>อาจารย์ / นักเรียน</small></div></div>
+      <section class="panel calendar-panel"><div class="panel-toolbar"><div class="month-control"><button type="button" class="btn btn-icon" id="prevMonth" aria-label="เดือนก่อนหน้า">‹</button><strong id="monthLabel">เดือน</strong><button type="button" class="btn btn-icon" id="nextMonth" aria-label="เดือนถัดไป">›</button><button type="button" class="btn btn-quiet" id="todayBtn">เดือนนี้</button></div><div class="toolbar-right"><select id="courseFilter" aria-label="เลือกคอร์ส"><option value="">ทุกคอร์ส</option></select><select id="statusFilter" aria-label="เลือกสถานะ"><option value="">ทุกสถานะ</option><option value="scheduled">รอเรียน</option><option value="done">เรียนแล้ว</option><option value="teacher_cancelled">อาจารย์ยกเลิก</option><option value="student_cancelled">นักเรียนยกเลิก</option></select><input id="search" type="search" placeholder="ค้นหาคอร์ส / ครู / กลุ่ม / ห้อง" aria-label="ค้นหาตารางเรียน"><div class="toggle"><button type="button" data-view="calendar" class="active">ปฏิทิน</button><button type="button" data-view="list">รายการ</button></div></div></div>
+      <div id="calendarView"><div class="weekday-row"><div>อาทิตย์</div><div>จันทร์</div><div>อังคาร</div><div>พุธ</div><div>พฤหัสบดี</div><div>ศุกร์</div><div>เสาร์</div></div><div id="calendar" class="calendar-grid"></div></div>
+      <div id="listView" hidden><div class="table-scroll"><table class="data-table"><thead><tr><th>วัน / วันที่</th><th>เวลา</th><th>คอร์ส / กลุ่ม</th><th>ผู้สอน</th><th>ห้องเรียน</th><th>ชั่วโมง</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody id="classRows"></tbody></table></div></div>
+      <div class="legend" id="legend"></div>
+      </section>
+    </section>
+
+    <section id="plannerPage" hidden>
+      <div class="planner-layout">
+        <aside class="panel course-sidebar"><div class="sidebar-heading"><div><h2>คอร์สเรียน</h2><small id="planCount">0 คอร์ส</small></div><button type="button" class="btn btn-primary btn-small" id="addPlan">+ สร้างคอร์ส</button></div><div id="planList" class="course-list"></div></aside>
+        <section class="panel course-detail" id="courseDetail"><div class="empty-state"><div class="empty-icon">▦</div><h2>เลือกคอร์สเพื่อจัดตารางเรียน</h2><p>สร้างคอร์สและกำหนดชั่วโมงเรียน เช่น IELTS 60 ชั่วโมง จากนั้นเพิ่มคาบเรียนหรือสร้างตารางรายสัปดาห์อัตโนมัติ</p><button class="btn btn-primary" type="button" data-action="new-plan">+ สร้างคอร์สแรก</button></div></section>
+      </div>
+    </section>
+
+    <div class="bottom-note">ระบบนี้จัดเก็บข้อมูลเฉพาะในเบราว์เซอร์ที่ใช้งาน ไม่ซิงก์ระหว่างเจ้าหน้าที่หรืออุปกรณ์ · ควรส่งออก CSV สำรองข้อมูลเป็นระยะ</div>
+  </main>
+
+  <dialog id="planDialog" class="modal"><form id="planForm"><div class="modal-header"><div><p>COURSE SETUP</p><h2 id="planDialogTitle">สร้างคอร์สเรียนใหม่</h2></div><button type="button" class="close-dialog" data-close="planDialog" aria-label="ปิด">×</button></div><div class="modal-content"><div class="form-grid"><div class="field"><label for="planName">ชื่อคอร์ส *</label><input required id="planName" list="courseSuggestions" maxlength="100" placeholder="เช่น IELTS"><datalist id="courseSuggestions"><option value="IELTS"><option value="PRE-IELTS"><option value="TOEFL"><option value="TOEIC"><option value="GED"><option value="SAT"><option value="General English"><option value="Thai for Foreigners"></datalist></div><div class="field"><label for="planGroup">ชื่อรุ่น / กลุ่มเรียน *</label><input required id="planGroup" maxlength="100" placeholder="เช่น IELTS Group A"></div><div class="field"><label for="planHours">จำนวนชั่วโมงทั้งคอร์ส *</label><div class="input-suffix"><input required id="planHours" type="number" min="0.5" max="2000" step="0.5" value="60"><span>ชั่วโมง</span></div></div><div class="field"><label for="planTeacher">อาจารย์ประจำคอร์ส (เปลี่ยนได้รายคาบ)</label><input id="planTeacher" maxlength="100" placeholder="ชื่ออาจารย์ผู้สอน"></div><div class="field"><label for="planRoom">ห้องเรียนประจำคอร์ส</label><input id="planRoom" maxlength="100" placeholder="เช่น Room 201 / ห้อง A"></div><div class="field"><label for="planMode">รูปแบบการเรียน</label><select id="planMode"><option value="Onsite">Onsite</option><option value="Online">Online</option><option value="Hybrid">Hybrid</option></select></div><div class="field full"><label for="planNotes">รายละเอียดเพิ่มเติม</label><textarea id="planNotes" rows="2" maxlength="500" placeholder="รายละเอียดคอร์ส (ถ้ามี)"></textarea></div></div><p class="form-error" id="planError" role="alert"></p></div><div class="modal-footer"><button class="btn btn-quiet" type="button" data-close="planDialog">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึกคอร์สเรียน</button></div></form></dialog>
+
+  <dialog id="lessonDialog" class="modal"><form id="lessonForm"><div class="modal-header"><div><p>CLASS SESSION</p><h2 id="lessonDialogTitle">เพิ่มคาบเรียน</h2></div><button type="button" class="close-dialog" data-close="lessonDialog" aria-label="ปิด">×</button></div><div class="modal-content"><div class="form-grid"><div class="field full"><label for="lessonPlan">คอร์ส / กลุ่มเรียน *</label><select id="lessonPlan" required></select></div><div class="field"><label for="lessonDate">วันที่เรียน *</label><input required id="lessonDate" type="date"></div><div class="field"><label for="lessonTeacher">อาจารย์ผู้สอน *</label><input required id="lessonTeacher" maxlength="100" placeholder="ชื่ออาจารย์"></div><div class="field"><label for="lessonStart">เวลาเริ่ม *</label><input required id="lessonStart" type="time" value="09:00"></div><div class="field"><label for="lessonEnd">เวลาสิ้นสุด *</label><input required id="lessonEnd" type="time" value="11:00"></div><div class="field"><label for="lessonRoom">ห้องเรียน / สถานที่เรียน</label><input id="lessonRoom" maxlength="100" placeholder="เช่น Room 201"></div><div class="field"><label for="lessonMode">รูปแบบการเรียน</label><select id="lessonMode"><option value="Onsite">Onsite</option><option value="Online">Online</option><option value="Hybrid">Hybrid</option></select></div><div class="field"><label for="lessonStatus">สถานะ</label><select id="lessonStatus"><option value="scheduled">รอเรียน</option><option value="done">เรียนแล้ว</option><option value="teacher_cancelled">อาจารย์ยกเลิก</option><option value="student_cancelled">นักเรียนยกเลิก</option></select></div><div class="field full"><label for="lessonNotes">รายละเอียด / หัวข้อเรียน</label><textarea id="lessonNotes" rows="2" maxlength="500" placeholder="เช่น IELTS Reading – Practice Test"></textarea></div></div><div class="inline-info" id="lessonDuration">ระยะเวลา: 2 ชั่วโมง</div><p class="form-error" id="lessonError" role="alert"></p></div><div class="modal-footer footer-split"><button class="btn btn-danger" id="deleteLesson" type="button" hidden>ลบคาบเรียน</button><div class="footer-buttons"><button class="btn btn-quiet" type="button" data-close="lessonDialog">ยกเลิก</button><button class="btn btn-primary" type="submit">บันทึกคาบเรียน</button></div></div></form></dialog>
+
+  <dialog id="repeatDialog" class="modal wide-modal"><form id="repeatForm"><div class="modal-header"><div><p>WEEKLY SCHEDULE BUILDER</p><h2>สร้างตารางเรียนรายสัปดาห์</h2></div><button type="button" class="close-dialog" data-close="repeatDialog" aria-label="ปิด">×</button></div><div class="modal-content"><div class="notice"><strong id="repeatCourseTitle">IELTS · 60 ชั่วโมง</strong><p id="repeatRemaining">ระบบจะสร้างคาบเรียนให้ครบจำนวนชั่วโมงที่ยังเหลือโดยอัตโนมัติ</p></div><div class="form-grid"><div class="field"><label for="repeatDate">เริ่มจัดตารางตั้งแต่วันที่ *</label><input required id="repeatDate" type="date"></div><div class="field"><label for="repeatTeacher">อาจารย์ผู้สอน *</label><input required id="repeatTeacher" maxlength="100" placeholder="ชื่ออาจารย์"></div><div class="field"><label for="repeatRoom">ห้องเรียน / สถานที่เรียน</label><input id="repeatRoom" maxlength="100" placeholder="เช่น Room 201"></div><div class="field"><label for="repeatStart">เวลาเริ่ม *</label><input required id="repeatStart" type="time" value="09:00"></div><div class="field"><label for="repeatEnd">เวลาสิ้นสุด *</label><input required id="repeatEnd" type="time" value="11:00"></div><div class="field full"><label class="day-picker-title">เลือกวันที่เรียนในแต่ละสัปดาห์ * <span class="day-picker-hint">กดเลือกได้หลายวัน</span></label><div class="day-picker" id="repeatWeekdays"><label class="day-option"><input type="checkbox" value="1"><span class="day-name">จันทร์</span><span class="day-en">MON</span></label><label class="day-option"><input type="checkbox" value="2"><span class="day-name">อังคาร</span><span class="day-en">TUE</span></label><label class="day-option"><input type="checkbox" value="3"><span class="day-name">พุธ</span><span class="day-en">WED</span></label><label class="day-option"><input type="checkbox" value="4"><span class="day-name">พฤหัสบดี</span><span class="day-en">THU</span></label><label class="day-option"><input type="checkbox" value="5"><span class="day-name">ศุกร์</span><span class="day-en">FRI</span></label><label class="day-option"><input type="checkbox" value="6"><span class="day-name">เสาร์</span><span class="day-en">SAT</span></label><label class="day-option"><input type="checkbox" value="0"><span class="day-name">อาทิตย์</span><span class="day-en">SUN</span></label></div><p class="day-picker-help">ช่องสีน้ำเงินคือวันที่เลือกแล้ว • เลือกวันเรียนซ้ำเป็นประจำทุกสัปดาห์</p></div></div><div class="availability-guide"><strong>ครูสามารถกลับมาสอนช่วงเวลาเดิมได้</strong><p>ระบบตรวจเฉพาะการจองเวลาที่ยังไม่สิ้นสุด คาบเรียนในอดีตยังอยู่ในประวัติ แต่ไม่ล็อกเวลาครูหรือห้องเรียนอีกแล้ว ระบบจะเริ่มสร้างจากคาบในอนาคตที่ตรงกับวันที่เลือกโดยอัตโนมัติ</p></div><div class="preview-panel"><div><strong>ตรวจสอบก่อนบันทึก</strong><p>หากอาจารย์หรือห้องเรียนมีตารางในอนาคตทับซ้อน ระบบจะไม่อนุญาตให้สร้างตารางทั้งชุด</p></div><button type="button" class="btn btn-outline" id="previewRepeat">ตรวจสอบตาราง</button></div><div id="repeatResult" class="preview-result" aria-live="polite"></div></div><div class="modal-footer"><button class="btn btn-quiet" type="button" data-close="repeatDialog">ยกเลิก</button><button class="btn btn-primary" type="submit" id="saveRepeat" disabled>ยืนยันสร้างตาราง</button></div></form></dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+(() => {
+  'use strict';
+  const STORE = 'cbright-course-schedule-v2';
+  const OLD_STORE = 'cbright-course-schedule-v1';
+  const STATUSES = {scheduled:'รอเรียน',done:'เรียนแล้ว',teacher_cancelled:'อาจารย์ยกเลิก',student_cancelled:'นักเรียนยกเลิก'};
+  const COLORS = [
+    ['#2869d2','#e9f1ff'],['#7d4acd','#f3edff'],['#0b9084','#e2faf5'],
+    ['#d67b22','#fff1e2'],['#ce4f78','#ffedf3'],['#687a90','#edf2f8'],
+    ['#0e91b1','#e3f8fc'],['#b78328','#fff5df']
+  ];
+  const $ = id => document.getElementById(id);
+  const pad = n => String(n).padStart(2,'0');
+  const dateKey = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const now = new Date();
+  let month = now.getMonth(), year = now.getFullYear();
+  let activePage = 'calendar', calendarMode = 'calendar';
+  let selectedPlanId = null, editingPlanId = null, editingLessonId = null;
+  let repeatPlanId = null, previewSignature = null, previewBatch = null;
+  let toastHandle = null;
+  let state = {plans:[],lessons:[]};
+
+  function id() { return (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') ? crypto.randomUUID() : `id-${Date.now()}-${Math.random().toString(36).slice(2)}`; }
+  function html(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+  function statusCancelled(x) { return x === 'teacher_cancelled' || x === 'student_cancelled'; }
+  function minutes(t) {
+    if(!/^\d\d:\d\d$/.test(String(t))) return NaN;
+    const [h,m] = t.split(':').map(Number);
+    return h >= 0 && h <= 23 && m >= 0 && m <= 59 ? h * 60 + m : NaN;
+  }
+  function clock(min) {return `${pad(Math.floor(min/60))}:${pad(min%60)}`;}
+  function duration(lesson) {return minutes(lesson.end)-minutes(lesson.start);}
+  function hourText(min) {return `${Number((min/60).toFixed(2)).toLocaleString('th-TH',{maximumFractionDigits:2})}`;}
+  function prettyDate(s) {
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return '—';
+    const [yy,mm,dd]=s.split('-').map(Number);
+    return `${pad(dd)}/${pad(mm)}/${yy+543}`;
+  }
+  function weekday(s) {
+    const [y,m,d] = String(s||'').split('-').map(Number);
+    const date = new Date(y,m-1,d,12);
+    return ['อา.','จ.','อ.','พ.','พฤ.','ศ.','ส.'][date.getDay()];
+  }
+  function validDate(s) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s||'')) return false;
+    const [y,m,d]=s.split('-').map(Number), dt=new Date(y,m-1,d,12);
+    return dt.getFullYear()===y && dt.getMonth()===m-1 && dt.getDate()===d;
+  }
+  function normalizeTeacher(s) {return String(s||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('th-TH');}
+  function normalizeRoom(s) {return String(s||'').trim().replace(/\s+/g,' ').toLocaleLowerCase('th-TH');}
+  function label(plan) {return plan ? `${plan.name} · ${plan.group}` : 'ไม่พบข้อมูลคอร์ส';}
+  function getPlan(planId) {return state.plans.find(p=>p.id===planId);}
+  function sortLessons(list) {return [...list].sort((a,b)=>(a.date+' '+a.start).localeCompare(b.date+' '+b.start));}
+  function lessonsFor(planId) {return sortLessons(state.lessons.filter(s=>s.planId===planId));}
+  function activeMinutes(planId, excludeId=null, lessons=state.lessons) {return lessons.reduce((sum,l)=>sum+(l.planId===planId && l.id!==excludeId && !statusCancelled(l.status)? Math.max(0,duration(l)):0),0);}
+  function colorOf(name) {let hash=0;for (const c of String(name||'')) hash=(hash*31+c.charCodeAt(0))>>>0;return COLORS[hash%COLORS.length];}
+  // Only a session that has not yet ended may reserve teacher/room availability.
+  // Historical lessons stay in the course record, even when their status was never updated.
+  // We intentionally DO NOT auto-change 'scheduled' into 'done': attendance requires confirmation.
+  function localSessionTime(s, which='end') {
+    if (!validDate(s?.date)) return NaN;
+    const mins=minutes(s[which]);
+    if (!Number.isFinite(mins)) return NaN;
+    const [y,m,d]=s.date.split('-').map(Number);
+    return new Date(y,m-1,d,Math.floor(mins/60),mins%60).getTime();
+  }
+  function hasEnded(s, reference=new Date()) {
+    const end=localSessionTime(s);
+    return Number.isFinite(end) && end<=reference.getTime();
+  }
+  function isBooked(s, reference=new Date()) {
+    // 'done' in the future is not treated as available, protecting against a mistaken status.
+    return !statusCancelled(s.status) && !hasEnded(s,reference);
+  }
+  function displayStatus(s) {
+    return s.status==='scheduled' && hasEnded(s) ? 'ผ่านเวลาแล้ว · รอยืนยันผล' : (STATUSES[s.status]||'—');
+  }
+  function displayStatusClass(s) {
+    return s.status==='scheduled' && hasEnded(s) ? 'elapsed' : (s.status||'scheduled');
+  }
+  function isConflict(candidate, lessons=state.lessons, excludeId=null) {
+    const reference=new Date();
+    if(!isBooked(candidate,reference)) return null;
+    const teacher=normalizeTeacher(candidate.teacher), room=normalizeRoom(candidate.room),start=minutes(candidate.start),end=minutes(candidate.end);
+    return lessons.find(existing=>existing.id!==excludeId && isBooked(existing,reference) &&
+      existing.date===candidate.date && minutes(existing.start)<end && start<minutes(existing.end) &&
+      (normalizeTeacher(existing.teacher)===teacher ||
+       (room && normalizeRoom(existing.room)===room && candidate.mode!=='Online' && existing.mode!=='Online'))) || null;
+  }
+  function conflictKind(candidate, found) {
+    const teacher=normalizeTeacher(candidate.teacher)===normalizeTeacher(found.teacher);
+    const room=normalizeRoom(candidate.room) && normalizeRoom(candidate.room)===normalizeRoom(found.room) && candidate.mode!=='Online' && found.mode!=='Online';
+    return teacher && room ? 'อาจารย์และห้องเรียน' : teacher ? 'อาจารย์ผู้สอน' : 'ห้องเรียน';
+  }
+  function whyConflict(found) {
+    const plan=getPlan(found.planId);
+    return `${prettyDate(found.date)} เวลา ${found.start}–${found.end} (${label(plan)} / อาจารย์ ${found.teacher} / ห้อง ${found.room||'ไม่ระบุ'})`;
+  }
+  function storageLoad() {
+    let v2;
+    try {v2=localStorage.getItem(STORE);} catch(e) {notify('เบราว์เซอร์ไม่อนุญาตให้เข้าถึงพื้นที่บันทึกข้อมูล');return;}
+    if(v2 !== null) {
+      try {
+        const parsed=JSON.parse(v2);
+        if(!parsed || !Array.isArray(parsed.plans) || !Array.isArray(parsed.lessons)) throw Error('รูปแบบข้อมูลไม่ถูกต้อง');
+        state={plans:parsed.plans.filter(p=>p && p.id && p.name && p.group),lessons:parsed.lessons.filter(s=>s && s.id && s.planId && validDate(s.date))};
+        return;
+      } catch(e) {alert('ข้อมูลเว็บไซต์รุ่นใหม่เสียหาย ระบบไม่เขียนทับข้อมูลเดิม โปรดสำรองข้อมูลก่อนดำเนินการ');throw e;}
+    }
+    // Migration: import sessions from the first version, grouping by course + student group.
+    try {
+      const old=JSON.parse(localStorage.getItem(OLD_STORE)||'[]');
+      if(!Array.isArray(old)||old.length===0) return;
+      const map=new Map();
+      for(const s of old) {
+        if(!s || !validDate(s.date)||!s.course) continue;
+        const group=String(s.student||'ไม่ระบุกลุ่ม').trim();
+        const name=String(s.course).trim();
+        const key=JSON.stringify([name,group]);
+        if(!map.has(key)) {
+          const p={id:id(),name,group,targetHours:0,teacher:String(s.teacher||''),mode:s.mode||'Onsite',notes:'นำเข้าจากระบบรุ่นก่อน (ยังไม่ได้กำหนดชั่วโมงรวมของคอร์ส)'};
+          map.set(key,p);state.plans.push(p);
+        }
+        state.lessons.push({id:String(s.id||id()),planId:map.get(key).id,date:s.date,start:s.start,end:s.end,teacher:String(s.teacher||''),status:STATUSES[s.status]?s.status:'scheduled',mode:s.mode||'Onsite',notes:s.notes||''});
+      }
+      localStorage.setItem(STORE,JSON.stringify(state));
+    } catch(e) {console.warn('Could not migrate old data',e);}
+  }
+  function commit(next) {
+    try {localStorage.setItem(STORE,JSON.stringify(next));state=next;render();return true;}
+    catch(e) {alert('ไม่สามารถบันทึกข้อมูลในเบราว์เซอร์ได้ กรุณาตรวจสอบพื้นที่จัดเก็บ');return false;}
+  }
+  function notify(message) {
+    const t=$('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastHandle);
+    toastHandle=setTimeout(()=>t.classList.remove('show'),3300);
+  }
+  function openDialog(name) {$(name).showModal();}
+  function closeDialog(name) {$(name).close();}
+  function download(blob,name) {
+    const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2000);
+  }
+
+  function render() {
+    const allActive=state.lessons.filter(s=>!statusCancelled(s.status));
+    $('globalCount').textContent=`${allActive.length} คาบเรียนที่ใช้งาน`;
+    document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===activePage));
+    $('calendarPage').hidden=activePage!=='calendar';$('plannerPage').hidden=activePage!=='planner';
+    $('pageTitle').textContent=activePage==='planner'?'จัดตารางเรียนภาพรวมทั้งคอร์ส':'ตารางเรียนและปฏิทิน';
+    $('pageDescription').textContent=activePage==='planner'?'คาบที่ผ่านมาไม่ล็อกเวลาครูหรือห้องเรียน สามารถเปิดกลุ่มใหม่ในช่วงเวลาเดิมได้':'ตรวจสอบคลาสเรียนของทุกคอร์สในปฏิทินเดียว';
+    renderCalendar();renderPlanner();
+  }
+  function setPage(page) {activePage=page;render();}
+  function filteredLessons() {
+    const planFilter=$('courseFilter').value, status=$('statusFilter').value,q=$('search').value.trim().toLocaleLowerCase('th-TH');
+    return sortLessons(state.lessons.filter(s=>{
+      const p=getPlan(s.planId);
+      return (!planFilter || s.planId===planFilter) && (!status || s.status===status) &&
+        (!q || [p?.name,p?.group,s.teacher,s.room,s.notes,s.mode].some(v=>String(v||'').toLocaleLowerCase('th-TH').includes(q)));
+    }));
+  }
+  function renderCalendar() {
+    const previous=$('courseFilter').value;
+    $('courseFilter').innerHTML='<option value="">ทุกคอร์ส</option>'+state.plans.map(p=>`<option value="${html(p.id)}">${html(label(p))}</option>`).join('');
+    $('courseFilter').value=state.plans.some(p=>p.id===previous)?previous:'';
+    const visible=filteredLessons(),monthPrefix=`${year}-${pad(month+1)}`;
+    const monthSessions=visible.filter(s=>s.date.startsWith(monthPrefix));
+    $('monthLabel').textContent=new Intl.DateTimeFormat('th-TH',{month:'long',year:'numeric'}).format(new Date(year,month,1));
+    $('total').textContent=monthSessions.length;
+    $('scheduled').textContent=monthSessions.filter(s=>s.status==='scheduled').length;
+    $('completed').textContent=monthSessions.filter(s=>s.status==='done').length;
+    $('cancelled').textContent=monthSessions.filter(s=>statusCancelled(s.status)).length;
+    const firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate(),cells=Math.ceil((firstDay+daysInMonth)/7)*7;
+    let cal='';
+    for(let i=0;i<cells;i++){
+      const d=new Date(year,month,1+i-firstDay,12),k=dateKey(d),outside=d.getMonth()!==month, today=k===dateKey(now);
+      const events=visible.filter(s=>s.date===k);
+      cal+=`<div class="calendar-day ${outside?'other-month':''} ${today?'today':''}"><div class="day-head"><b>${d.getDate()}</b><button type="button" class="add-day" data-action="add-on-date" data-date="${k}" aria-label="เพิ่มคลาสวันที่ ${k}">+</button></div>`+
+       events.slice(0,4).map(s=>{const p=getPlan(s.planId),color=colorOf(p?.name),tt=`${label(p)} ${s.start}–${s.end} ${s.teacher} ${s.room||''}`;
+         return `<button type="button" class="cal-event ${statusCancelled(s.status)?'cancelled':''}" style="--accent:${color[0]};--accentBg:${color[1]}" data-action="edit-lesson" data-id="${html(s.id)}" title="${html(tt)}"><b>${html(s.start)} ${html(p?.name||'คอร์ส')}</b><small>${html(p?.group||'')} · ${html(s.teacher)}${s.room?' · '+html(s.room):''}</small></button>`;
+       }).join('')+(events.length>4?`<button type="button" class="extra-events" data-action="show-list">+ อีก ${events.length-4} คาบ</button>`:'')+'</div>';
+    }
+    $('calendar').innerHTML=cal;
+    $('classRows').innerHTML=visible.length?visible.map(s=>{
+      const p=getPlan(s.planId),color=colorOf(p?.name);
+      return `<tr><td>${html(weekday(s.date))} ${html(prettyDate(s.date))}</td><td>${html(s.start)}–${html(s.end)}</td><td><span class="color-dot" style="background:${color[0]}"></span><b>${html(p?.name||'—')}</b><br><small>${html(p?.group||'—')}</small></td><td>${html(s.teacher)}</td><td>${html(s.room||'—')}</td><td>${hourText(duration(s))}</td><td><span class="status ${html(displayStatusClass(s))}">${html(displayStatus(s))}</span></td><td><button class="tiny-action" type="button" data-action="edit-lesson" data-id="${html(s.id)}">แก้ไข</button></td></tr>`;
+    }).join(''):'<tr><td class="table-empty" colspan="8">ไม่มีคาบเรียนตามตัวกรองที่เลือก</td></tr>';
+    const names=[...new Set(state.plans.map(p=>p.name))];
+    $('legend').innerHTML=names.map(n=>`<span><span class="color-dot" style="background:${colorOf(n)[0]}"></span>${html(n)}</span>`).join('');
+    $('calendarView').hidden=calendarMode!=='calendar';$('listView').hidden=calendarMode!=='list';
+    document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===calendarMode));
+  }
+  function renderPlanner() {
+    if(selectedPlanId&&!getPlan(selectedPlanId)) selectedPlanId=null;
+    if(!selectedPlanId&&state.plans.length) selectedPlanId=state.plans[0].id;
+    $('planCount').textContent=`${state.plans.length} คอร์ส`;
+    $('planList').innerHTML=state.plans.length?state.plans.map(p=>{
+      const mins=activeMinutes(p.id),target=Math.round(Number(p.targetHours)*60),pct=target?Math.min(100,mins/target*100):0;
+      return `<button type="button" class="course-item ${p.id===selectedPlanId?'active':''}" data-action="select-plan" data-id="${html(p.id)}"><div class="course-item-head"><span class="course-item-title">${html(p.name)}</span><span class="color-dot" style="background:${colorOf(p.name)[0]}"></span></div><small>${html(p.group)}</small><div class="progress-bar"><span style="width:${pct}%"></span></div><div class="course-item-foot"><span>${hourText(mins)} / ${target?hourText(target):'ไม่กำหนด'} ชม.</span><span>${Math.round(pct)}%</span></div></button>`;
+    }).join(''):'<div class="table-empty">ยังไม่มีคอร์สเรียน</div>';
+    const p=getPlan(selectedPlanId);
+    if(!p){$('courseDetail').innerHTML='<div class="empty-state"><div class="empty-icon">▦</div><h2>เริ่มสร้างคอร์สเรียนแรก</h2><p>กำหนดจำนวนชั่วโมงทั้งคอร์ส เช่น IELTS 60 ชั่วโมง แล้วเพิ่มคาบเรียน พร้อมป้องกันครูสอนทับซ้อนกัน</p><button type="button" class="btn btn-primary" data-action="new-plan">+ สร้างคอร์สเรียน</button></div>';return;}
+    const list=lessonsFor(p.id),used=activeMinutes(p.id),target=Math.round(Number(p.targetHours)*60),remaining=Math.max(0,target-used),done=list.filter(s=>s.status==='done').reduce((a,s)=>a+Math.max(0,duration(s)),0),pct=target?Math.min(100,used/target*100):0;
+    $('courseDetail').innerHTML=`
+      <div class="overview-hero">
+        <div class="overview-heading">
+          <div><p class="overview-kicker">COURSE OVERVIEW</p><h2 class="overview-title">${html(p.name)}</h2><p class="overview-subtitle">ตารางเรียนภาพรวม · ${html(p.group)}</p></div>
+          <div class="detail-actions"><button type="button" class="btn btn-quiet btn-small" data-action="edit-plan">แก้ไขรายละเอียด</button><button type="button" class="btn btn-outline btn-small" data-action="jpg-plan">↓ JPG ตารางทั้งคอร์ส</button><button type="button" class="btn btn-outline btn-small" data-action="jpg-calendar-plan">▦ JPG ปฏิทินทั้งคอร์ส</button></div>
+        </div>
+        <div class="overview-facts">
+          <div class="overview-fact"><span class="overview-fact-label">กลุ่มเรียน / รุ่น</span><strong class="overview-fact-value">${html(p.group)}</strong></div>
+          <div class="overview-fact"><span class="overview-fact-label">อาจารย์ประจำคอร์ส</span><strong class="overview-fact-value">${html(p.teacher||'ยังไม่ระบุ')}</strong></div>
+          <div class="overview-fact"><span class="overview-fact-label">ห้องเรียนหลัก</span><strong class="overview-fact-value">${html(p.room||'ยังไม่ระบุ')}</strong></div>
+          <div class="overview-fact"><span class="overview-fact-label">รูปแบบการเรียน</span><strong class="overview-fact-value">${html(p.mode||'Onsite')}</strong></div>
+        </div>
+      </div>
+      <div class="overview-body">
+        <div class="availability-note" role="note"><span class="availability-icon" aria-hidden="true">✓</span><div><strong>ใช้ช่วงเวลาเดิมเปิดกลุ่มใหม่ได้เมื่อคาบเก่าสิ้นสุดแล้ว</strong><p>คาบที่ผ่านวันและเวลาสิ้นสุดแล้ว ไม่จองเวลาผู้สอนหรือห้องเรียนอีกต่อไป แต่ยังคงแสดงในประวัติคอร์สและรายงาน ส่วนคาบในอนาคตและคาบที่กำลังสอนยังป้องกันเวลาซ้อนตามปกติ</p></div></div>
+        <div class="overview-section-name">สรุปชั่วโมงเรียน</div>
+        <div class="summary-grid"><div class="summary-box"><span>ชั่วโมงที่กำหนด</span><b>${target?hourText(target):'—'} <small>ชม.</small></b></div><div class="summary-box"><span>จัดตารางแล้ว (ไม่รวมยกเลิก)</span><b class="emphasis">${hourText(used)} <small>ชม.</small></b></div><div class="summary-box"><span>เรียนแล้ว</span><b class="success">${hourText(done)} <small>ชม.</small></b></div><div class="summary-box"><span>เหลือจัดตาราง</span><b class="warning">${target?hourText(remaining):'—'} <small>ชม.</small></b></div></div>
+        <div class="overall-progress"><div class="progress-bar"><span style="width:${pct}%"></span></div><small>${Math.round(pct)}% ของชั่วโมงทั้งคอร์ส</small></div>
+        <div class="session-heading"><div><h3>ตารางเรียนทั้งคอร์ส <span class="chip chip-blue">${list.length} คาบ</span></h3><p>แสดงวันและเวลาเรียน อาจารย์ ห้องเรียน และสถานะแยกเป็นช่องตารางชัดเจน</p></div><div class="session-actions"><button type="button" class="btn btn-outline btn-small" data-action="repeat">+ สร้างตารางรายสัปดาห์</button><button type="button" class="btn btn-primary btn-small" data-action="add-to-plan">+ เพิ่มคาบเรียน</button></div></div>
+        <div class="table-scroll session-table"><table class="data-table"><thead><tr><th>คาบที่</th><th>วัน / วันที่</th><th>เวลาเรียน</th><th>ชั่วโมง</th><th>อาจารย์ผู้สอน</th><th>ห้องเรียน</th><th>รูปแบบ</th><th>สถานะ</th><th>จัดการ</th></tr></thead><tbody>${list.length?list.map((s,i)=>`<tr><td>${i+1}</td><td class="date-cell">${html(weekday(s.date))} ${html(prettyDate(s.date))}</td><td><span class="time-range">${html(s.start)}–${html(s.end)}</span></td><td>${hourText(duration(s))}</td><td>${html(s.teacher)}</td><td class="room-cell">${html(s.room||'—')}</td><td>${html(s.mode||'—')}</td><td><span class="status ${html(displayStatusClass(s))}">${html(displayStatus(s))}</span></td><td><button type="button" class="tiny-action" data-action="edit-lesson" data-id="${html(s.id)}">แก้ไข</button></td></tr>`).join(''):'<tr><td colspan="9" class="table-empty">ยังไม่มีคาบเรียน เพิ่มคาบเองหรือสร้างตารางรายสัปดาห์ได้เลย</td></tr>'}</tbody></table></div>
+        ${p.notes?`<p class="course-description">หมายเหตุ: ${html(p.notes)}</p>`:''}
+        <div style="display:flex;justify-content:flex-end;margin-top:17px"><button type="button" class="btn btn-danger btn-small" data-action="delete-plan">ลบคอร์สนี้</button></div>
+      </div>`;
+  }
+
+  function showPlanDialog(planId=null) {
+    editingPlanId=planId;const p=getPlan(planId);$('planForm').reset();$('planError').textContent='';
+    $('planDialogTitle').textContent=p?'แก้ไขรายละเอียดคอร์ส':'สร้างคอร์สเรียนใหม่';
+    $('planName').value=p?.name||'IELTS';$('planGroup').value=p?.group||'';
+    $('planHours').value=p?.targetHours||60;$('planTeacher').value=p?.teacher||'';$('planRoom').value=p?.room||'';$('planMode').value=p?.mode||'Onsite';$('planNotes').value=p?.notes||'';
+    openDialog('planDialog');
+  }
+  function savePlan(e) {
+    e.preventDefault();
+    const name=$('planName').value.trim(),group=$('planGroup').value.trim(),targetHours=Number($('planHours').value);
+    if(!name||!group||!Number.isFinite(targetHours)||targetHours<=0||targetHours>2000||Math.abs(targetHours*2-Math.round(targetHours*2))>0.001) {$('planError').textContent='กรุณากรอกชื่อคอร์ส กลุ่มเรียน และชั่วโมงเป็นจำนวนเต็มหรือครึ่งชั่วโมง (0.5)';return;}
+    if(editingPlanId && activeMinutes(editingPlanId)>Math.round(targetHours*60)) {$('planError').textContent=`ลดชั่วโมงคอร์สไม่ได้ เพราะมีคาบเรียนที่จัดไว้แล้ว ${hourText(activeMinutes(editingPlanId))} ชั่วโมง กรุณาปรับคาบเรียนก่อน`;return;}
+    const record={id:editingPlanId||id(),name,group,targetHours,teacher:$('planTeacher').value.trim(),room:$('planRoom').value.trim(),mode:$('planMode').value,notes:$('planNotes').value.trim()};
+    const next={plans:editingPlanId?state.plans.map(p=>p.id===editingPlanId?record:p):[...state.plans,record],lessons:state.lessons};
+    if(commit(next)){selectedPlanId=record.id;closeDialog('planDialog');setPage('planner');notify('บันทึกข้อมูลคอร์สเรียบร้อยแล้ว');}
+  }
+  function removePlan() {
+    const p=getPlan(selectedPlanId);if(!p)return;
+    const count=state.lessons.filter(s=>s.planId===p.id).length;
+    if(!confirm(`ลบคอร์ส ${label(p)} พร้อมคาบเรียน ${count} รายการอย่างถาวร?`))return;
+    if(commit({plans:state.plans.filter(x=>x.id!==p.id),lessons:state.lessons.filter(x=>x.planId!==p.id)})){selectedPlanId=null;render();notify('ลบคอร์สและคาบเรียนทั้งหมดแล้ว');}
+  }
+  function lessonSelectOptions(preferred) {
+    $('lessonPlan').innerHTML=state.plans.map(p=>`<option value="${html(p.id)}">${html(label(p))}</option>`).join('');
+    if(preferred && getPlan(preferred)) $('lessonPlan').value=preferred;
+  }
+  function showLessonDialog(lessonId=null, planId=null, date=null) {
+    if(!state.plans.length){setPage('planner');showPlanDialog();notify('กรุณาสร้างคอร์สเรียนก่อนเพิ่มคาบเรียน');return;}
+    editingLessonId=lessonId;const s=state.lessons.find(x=>x.id===lessonId);
+    $('lessonForm').reset();$('lessonError').textContent='';
+    $('lessonDialogTitle').textContent=s?'แก้ไขคาบเรียน':'เพิ่มคาบเรียนใหม่';$('deleteLesson').hidden=!s;
+    lessonSelectOptions(s?.planId||planId||selectedPlanId||state.plans[0].id);
+    const p=getPlan($('lessonPlan').value);
+    $('lessonDate').value=s?.date||date||dateKey(new Date());$('lessonTeacher').value=s?.teacher||p?.teacher||'';
+    $('lessonStart').value=s?.start||'09:00';$('lessonEnd').value=s?.end||'11:00';
+    $('lessonRoom').value=s?.room??p?.room??'';$('lessonMode').value=s?.mode||p?.mode||'Onsite';$('lessonStatus').value=s?.status||'scheduled';$('lessonNotes').value=s?.notes||'';
+    updateDuration();openDialog('lessonDialog');
+  }
+  function updateDuration() {
+    const m=minutes($('lessonEnd').value)-minutes($('lessonStart').value);
+    $('lessonDuration').textContent=Number.isFinite(m)&&m>0?`ระยะเวลา: ${hourText(m)} ชั่วโมง`:'กรุณากำหนดเวลาให้สิ้นสุดหลังเวลาเริ่ม';
+  }
+  function saveLesson(e) {
+    e.preventDefault();
+    const l={id:editingLessonId||id(),planId:$('lessonPlan').value,date:$('lessonDate').value,
+      start:$('lessonStart').value,end:$('lessonEnd').value,teacher:$('lessonTeacher').value.trim().replace(/\s+/g,' '),
+      room:$('lessonRoom').value.trim().replace(/\s+/g,' '),mode:$('lessonMode').value,status:$('lessonStatus').value,notes:$('lessonNotes').value.trim()};
+    const p=getPlan(l.planId),len=duration(l);
+    if(!p||!validDate(l.date)||!l.teacher||!Number.isFinite(len)||len<=0) {$('lessonError').textContent='กรุณากรอกข้อมูลให้ครบ และเวลาเริ่มต้องน้อยกว่าเวลาสิ้นสุดในวันเดียวกัน';return;}
+    const original=state.lessons.find(s=>s.id===editingLessonId);
+    const editingSameHistoricalSlot=original && original.date===l.date && original.start===l.start && original.end===l.end;
+    if(l.status==='done' && !hasEnded(l)) {
+      $('lessonError').textContent='ยังไม่ถึงเวลาสิ้นสุดคาบเรียน จึงยังไม่สามารถยืนยันสถานะ “เรียนแล้ว” ได้';return;
+    }
+    if(l.status==='scheduled' && localSessionTime(l,'start')<=Date.now() && !editingSameHistoricalSlot) {
+      $('lessonError').textContent='วันและเวลาเริ่มเรียนนี้ผ่านไปแล้ว กรุณาเลือกวัน/เวลาในอนาคตสำหรับกลุ่มใหม่ หรือเลือก “เรียนแล้ว” เพื่อบันทึกประวัติย้อนหลัง';return;
+    }
+    const conflict=isConflict(l,state.lessons,editingLessonId);
+    if(conflict) {$('lessonError').textContent=`ไม่สามารถบันทึกได้: ${conflictKind(l,conflict)} มีตารางซ้อนกับ ${whyConflict(conflict)}`;return;}
+    const target=Math.round(Number(p.targetHours)*60);
+    if(!statusCancelled(l.status)&&target>0 && activeMinutes(p.id,editingLessonId)+len>target) {
+      $('lessonError').textContent=`ชั่วโมงเกินกำหนดคอร์ส (${hourText(target)} ชม.) คงเหลือ ${hourText(target-activeMinutes(p.id,editingLessonId))} ชม. กรุณาลดระยะเวลาคาบเรียน`;return;
+    }
+    const next={plans:state.plans,lessons:editingLessonId?state.lessons.map(s=>s.id===editingLessonId?l:s):[...state.lessons,l]};
+    if(commit(next)){selectedPlanId=l.planId;closeDialog('lessonDialog');notify('บันทึกคาบเรียนแล้ว ไม่พบการจองเวลาในอนาคตที่ซ้อนกัน');}
+  }
+  function removeLesson() {
+    if(!editingLessonId||!confirm('ยืนยันลบคาบเรียนรายการนี้?'))return;
+    if(commit({plans:state.plans,lessons:state.lessons.filter(s=>s.id!==editingLessonId)})){closeDialog('lessonDialog');notify('ลบคาบเรียนแล้ว');}
+  }
+
+  function repeatInputs() {
+    return {planId:repeatPlanId,date:$('repeatDate').value,teacher:$('repeatTeacher').value.trim().replace(/\s+/g,' '),
+      start:$('repeatStart').value,end:$('repeatEnd').value,room:$('repeatRoom').value.trim().replace(/\s+/g,' '),
+      days:[...document.querySelectorAll('#repeatWeekdays input:checked')].map(i=>Number(i.value)).sort()};
+  }
+  function repeatFingerprint() {return JSON.stringify([repeatInputs(),state.lessons]);}
+  function invalidatePreview() {
+    previewSignature=null;previewBatch=null;$('saveRepeat').disabled=true;$('repeatResult').textContent='';$('repeatResult').className='preview-result';
+  }
+  function showRepeatDialog() {
+    const p=getPlan(selectedPlanId);if(!p)return;
+    if(!Number(p.targetHours)) {notify('คอร์สนี้ยังไม่กำหนดจำนวนชั่วโมง กรุณาแก้ไขคอร์สก่อน');return;}
+    repeatPlanId=p.id;$('repeatForm').reset();
+    $('repeatDate').value=dateKey(new Date());$('repeatTeacher').value=p.teacher||'';$('repeatRoom').value=p.room||'';
+    $('repeatStart').value='09:00';$('repeatEnd').value='11:00';
+    document.querySelectorAll('#repeatWeekdays input').forEach(x=>{x.checked=x.value==='1'||x.value==='3'||x.value==='5';});
+    $('repeatCourseTitle').textContent=label(p);
+    const remaining=Math.max(0,Math.round(p.targetHours*60)-activeMinutes(p.id));
+    $('repeatRemaining').textContent=`กำหนด ${hourText(Math.round(p.targetHours*60))} ชั่วโมง · จัดแล้ว ${hourText(activeMinutes(p.id))} ชั่วโมง · เหลือ ${hourText(remaining)} ชั่วโมง`;
+    invalidatePreview();openDialog('repeatDialog');
+  }
+  function buildRepeat() {
+    const x=repeatInputs(),p=getPlan(x.planId);if(!p)return {error:'ไม่พบคอร์สเรียน'};
+    const len=minutes(x.end)-minutes(x.start),target=Math.round(p.targetHours*60),remaining=target-activeMinutes(p.id);
+    if(!validDate(x.date)||!x.teacher||!x.days.length||!Number.isFinite(len)||len<=0) return {error:'กรุณากรอกวันที่ อาจารย์ เวลา และเลือกวันเรียนอย่างน้อยหนึ่งวัน'};
+    // A previous cohort may have occupied the same recurring weekday/time.  Skip only
+    // occurrences already in the past; inspect actual future date/time conflicts.
+    if(remaining<=0) return {error:'คอร์สนี้มีชั่วโมงที่จัดตารางครบตามเป้าหมายแล้ว'};
+    const [yy,mm,dd]=x.date.split('-').map(Number);
+    const requestedDate=new Date(yy,mm-1,dd,12);
+    const today=new Date();
+    const todayNoon=new Date(today.getFullYear(),today.getMonth(),today.getDate(),12);
+    const date=requestedDate<todayNoon?todayNoon:requestedDate;
+    const generated=[],collisions=[];let needed=remaining;
+    for(let count=0;count<731 && needed>0;count++) {
+      const candidateStart=localSessionTime({date:dateKey(date),start:x.start,end:x.end},'start');
+      if(x.days.includes(date.getDay()) && candidateStart>Date.now()) {
+        const dayHours=Math.min(len,needed),s={id:id(),planId:p.id,date:dateKey(date),start:x.start,
+          end:clock(minutes(x.start)+dayHours),teacher:x.teacher,room:x.room,mode:p.mode||'Onsite',status:'scheduled',notes:''};
+        // Shortening the final session is necessary when the selected duration doesn't divide remaining hours.
+        const clash=isConflict(s,[...state.lessons,...generated]);
+        if(clash) collisions.push({candidate:s,existing:clash});
+        generated.push(s);needed-=dayHours;
+        if(generated.length>350) return {error:'มีจำนวนคาบเรียนมากเกินขอบเขตการสร้างอัตโนมัติ (350 คาบ)'};
+      }
+      date.setDate(date.getDate()+1);
+    }
+    if(needed>0) return {error:'จำนวนวันเรียนที่เลือกไม่เพียงพอให้จัดจนครบภายใน 2 ปี กรุณาปรับวันหรือช่วงเวลา'};
+    if(collisions.length) return {error:`พบตารางอาจารย์หรือห้องเรียนซ้อนกัน ${collisions.length} รายการ จึงไม่บันทึกคาบเรียนใดเลย`,generated,collisions};
+    return {generated,collisions:[]};
+  }
+  function previewRepeat() {
+    const r=buildRepeat(),o=$('repeatResult');invalidatePreview();
+    if(r.error){o.classList.add('error');o.innerHTML=`<b>${html(r.error)}</b>`+(r.collisions?.length?`<ul>${r.collisions.slice(0,5).map(c=>`<li>${html(prettyDate(c.candidate.date))} ${html(c.candidate.start)}–${html(c.candidate.end)} (${html(conflictKind(c.candidate,c.existing))}) ทับกับ ${html(whyConflict(c.existing))}</li>`).join('')}${r.collisions.length>5?`<li>และอีก ${r.collisions.length-5} รายการ</li>`:''}</ul>`:'');return;}
+    o.classList.add('success');
+    const list=r.generated;
+    o.innerHTML=`<b>ตรวจสอบผ่าน: สร้างได้ ${list.length} คาบ รวม ${hourText(list.reduce((sum,s)=>sum+duration(s),0))} ชั่วโมง</b><div>ตั้งแต่ ${html(prettyDate(list[0].date))} ถึง ${html(prettyDate(list[list.length-1].date))} · ผู้สอน ${html(list[0].teacher)} · ห้อง ${html(list[0].room||'ไม่ระบุ')} · ข้ามวัน/เวลาที่ผ่านแล้ว และไม่ชนกับคาบที่ยังไม่สิ้นสุด</div>`;
+    previewSignature=repeatFingerprint();previewBatch=list;$('saveRepeat').disabled=false;
+  }
+  function saveRepeat(e) {
+    e.preventDefault();
+    if(!previewBatch||previewSignature!==repeatFingerprint()) {invalidatePreview();$('repeatResult').textContent='ข้อมูลเปลี่ยนแปลง กรุณากดตรวจสอบตารางอีกครั้ง';return;}
+    // Re-check at commit time rather than trusting only UI preview.
+    const fresh=buildRepeat();if(fresh.error){invalidatePreview();$('repeatResult').textContent=fresh.error;return;}
+    if(commit({plans:state.plans,lessons:[...state.lessons,...fresh.generated]})){
+      closeDialog('repeatDialog');notify(`สร้างตารางรายสัปดาห์แล้ว ${fresh.generated.length} คาบ โดยไม่มีผู้สอนหรือห้องเรียนซ้อนเวลา`);
+    }
+  }
+
+  function exportCsv() {
+    const columns=['ชื่อคอร์ส','รุ่น/กลุ่ม','ชั่วโมงทั้งคอร์ส','วันที่ (ค.ศ.)','เวลาเริ่ม','เวลาสิ้นสุด','ชั่วโมงคาบ','อาจารย์ผู้สอน','ห้องเรียน','รูปแบบ','สถานะ','หมายเหตุ'];
+    const items=sortLessons(state.lessons).map(s=>{const p=getPlan(s.planId);return [p?.name||'',p?.group||'',p?.targetHours||'',s.date,s.start,s.end,hourText(duration(s)),s.teacher,s.room||'',s.mode,STATUSES[s.status]||s.status,s.notes];});
+    const csv=[columns,...items].map(row=>row.map(c=>'"'+String(c??'').replaceAll('"','""')+'"').join(',')).join('\r\n');
+    download(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'}),`C-Bright-All-Classes-${dateKey(now)}.csv`);
+    notify('ส่งออกข้อมูลตารางเรียนทั้งหมดเป็น CSV แล้ว');
+  }
+
+  async function exportMonthJpg() {
+    const prefix=`${year}-${pad(month+1)}`;
+    const items=filteredLessons().filter(s=>s.date.startsWith(prefix));
+    const columns=[
+      {x:48,width:154,title:'วันที่'},{x:213,width:150,title:'เวลา'},
+      {x:374,width:293,title:'คอร์ส / กลุ่ม'},{x:678,width:237,title:'อาจารย์'},
+      {x:926,width:180,title:'ห้องเรียน'},{x:1117,width:91,title:'ชม.'},
+      {x:1219,width:207,title:'สถานะ'},{x:1437,width:187,title:'รูปแบบ'}
+    ];
+    const pageSize=70,pageCount=Math.max(1,Math.ceil(items.length/pageSize));
+    try {
+      await document.fonts.ready;
+      for(let pg=0;pg<pageCount;pg++){
+        const list=items.slice(pg*pageSize,(pg+1)*pageSize);
+        const canvas=document.createElement('canvas');canvas.width=1670;
+        const rowHeight=76,top=250;
+        canvas.height=top+Math.max(1,list.length)*rowHeight+82;
+        const ctx=canvas.getContext('2d');if(!ctx)throw Error('เบราว์เซอร์ไม่รองรับ Canvas');
+        ctx.fillStyle='#ffffff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle='#102a53';ctx.fillRect(0,0,canvas.width,155);
+        ctx.fillStyle='#fff';ctx.font='700 29px "Figtree","Prompt",sans-serif';
+        ctx.fillText('C-BRIGHT LANGUAGE SCHOOL',42,55);
+        ctx.font='600 27px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+        ctx.fillText('ตารางเรียนรายเดือน  •  '+$('monthLabel').textContent,42,110);
+        ctx.font='16px "Prompt","Noto Sans Thai",sans-serif';ctx.fillText(`ทั้งหมด ${items.length} คาบเรียน  |  หน้า ${pg+1} / ${pageCount}`,42,142);
+        ctx.fillStyle='#edf4fd';ctx.fillRect(32,179,1606,67);
+        ctx.fillStyle='#254b7b';ctx.font='700 18px "Prompt","Noto Sans Thai",sans-serif';
+        columns.forEach(c=>ctx.fillText(c.title,c.x,219));
+        if(!list.length){ctx.fillStyle='#667b95';ctx.fillText('ไม่มีคาบเรียนในเดือนที่เลือก',50,290);}
+        list.forEach((lesson,i)=>{
+          const y=top+i*rowHeight,p=getPlan(lesson.planId);
+          ctx.fillStyle=i%2===0?'#fff':'#f6f9fd';ctx.fillRect(32,y,1606,rowHeight);
+          ctx.strokeStyle='#d3dfed';ctx.lineWidth=1;ctx.strokeRect(32,y,1606,rowHeight);
+          columns.slice(1).forEach(col=>{ctx.beginPath();ctx.moveTo(col.x-8,y);ctx.lineTo(col.x-8,y+rowHeight);ctx.stroke();});
+          ctx.fillStyle='#203954';ctx.font='18px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+          const values=[prettyDate(lesson.date),`${lesson.start}–${lesson.end}`,label(p),lesson.teacher,lesson.room||'—',hourText(duration(lesson)),displayStatus(lesson),lesson.mode];
+          values.forEach((v,k)=>wrap(ctx,v,columns[k].width-16).slice(0,2).forEach((line,j)=>ctx.fillText(line,columns[k].x,y+29+j*26)));
+        });
+        ctx.fillStyle='#667b95';ctx.font='16px "Prompt","Noto Sans Thai",sans-serif';
+        ctx.fillText('C-Bright Language School  •  ส่งออกจากระบบจัดตารางเรียน',42,canvas.height-31);
+        await canvasDownload(canvas,`C-Bright-Monthly-Schedule-${prefix}${pageCount>1?`-page-${pg+1}`:''}.jpg`);
+      }
+      notify(`ส่งออกตารางรายเดือนเป็น JPG แล้ว ${pageCount} ไฟล์`);
+    }catch(e){alert(`ไม่สามารถส่งออก JPG รายเดือนได้: ${e.message}`);}
+  }
+
+
+  // High-resolution monthly calendar JPG generator. Uses Canvas 2D rather than a
+  // screenshot so the export has a consistent layout on desktop and mobile.
+  // Overfull dates are paginated (six sessions per date/page), so no session is
+  // omitted from exports of a busy calendar.
+  function monthInfo(yy,mm) {
+    const leading=new Date(yy,mm,1).getDay();
+    const days=new Date(yy,mm+1,0).getDate();
+    return {leading,days,weeks:Math.ceil((leading+days)/7)};
+  }
+  function calendarSections(months,items) {
+    const sections=[];
+    for(const [yy,mm] of months) {
+      const relevant=items.filter(s=>s.date.slice(0,7)===`${yy}-${pad(mm+1)}`);
+      const byDate=new Map();
+      relevant.forEach(s=>{
+        if(!byDate.has(s.date))byDate.set(s.date,[]);
+        byDate.get(s.date).push(s);
+      });
+      for(const group of byDate.values()) group.sort((a,b)=>(a.start+' '+a.teacher).localeCompare(b.start+' '+b.teacher));
+      const pages=Math.max(1,Math.ceil(Math.max(0,...[...byDate.values()].map(v=>v.length))/6));
+      for(let page=0;page<pages;page++) sections.push({yy,mm,byDate,page,pages,...monthInfo(yy,mm),count:relevant.length});
+    }
+    return sections;
+  }
+  function canvasClipText(ctx,value,maxWidth) {
+    let v=String(value??'');
+    if(ctx.measureText(v).width<=maxWidth)return v;
+    while(v.length && ctx.measureText(v+'…').width>maxWidth)v=v.slice(0,-1);
+    return v+'…';
+  }
+  function canvasRound(ctx,x,y,w,h,r=9) {
+    ctx.beginPath();
+    if(typeof ctx.roundRect==='function')ctx.roundRect(x,y,w,h,r);
+    else ctx.rect(x,y,w,h);
+  }
+  function monthSectionHeight(section) {
+    // Weekly rows have sufficient height for the busiest day in that week.
+    const heights=[];
+    for(let w=0;w<section.weeks;w++) {
+      let max=0;
+      for(let col=0;col<7;col++) {
+        const day=1-section.leading+w*7+col;
+        if(day<1 || day>section.days)continue;
+        const key=`${section.yy}-${pad(section.mm+1)}-${pad(day)}`;
+        max=Math.max(max,(section.byDate.get(key)||[]).slice(section.page*6,section.page*6+6).length);
+      }
+      heights.push(Math.max(116,53+max*55+13));
+    }
+    return {heights,total:72+48+heights.reduce((a,b)=>a+b,0)+19};
+  }
+  function renderCalendarSection(ctx,section,top) {
+    const W=1800,left=48,right=48,gap=8,colW=(W-left-right-gap*6)/7;
+    const {heights,total}=monthSectionHeight(section);
+    const name=new Intl.DateTimeFormat('th-TH',{month:'long',year:'numeric'}).format(new Date(section.yy,section.mm,1));
+    ctx.fillStyle='#152f57';ctx.font='700 26px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+    ctx.fillText(name,left,top+35);
+    ctx.fillStyle='#6d809b';ctx.font='17px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+    const suffix=section.pages>1?` • ชุดที่ ${section.page+1} / ${section.pages}`:'';
+    ctx.fillText(`${section.count} คาบเรียน${suffix}`,left+385,top+35);
+    const names=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+    names.forEach((name,col)=>{
+      const x=left+col*(colW+gap);
+      ctx.fillStyle=col===0 || col===6?'#dfeaf8':'#eaf2fc';
+      canvasRound(ctx,x,top+57,colW,43,6);ctx.fill();
+      ctx.fillStyle='#284c7d';ctx.font='700 17px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+      ctx.fillText(name,x+13,top+85);
+    });
+    let y=top+107;
+    for(let w=0;w<section.weeks;w++) {
+      const h=heights[w];
+      for(let col=0;col<7;col++) {
+        const day=1-section.leading+w*7+col;
+        const x=left+col*(colW+gap),active=day>=1&&day<=section.days;
+        canvasRound(ctx,x,y,colW,h-7,9);
+        ctx.fillStyle=active?'#ffffff':'#f2f6fc';ctx.fill();
+        ctx.strokeStyle='#d5e1ef';ctx.lineWidth=1.2;ctx.stroke();
+        if(!active)continue;
+        const key=`${section.yy}-${pad(section.mm+1)}-${pad(day)}`;
+        const today=key===dateKey(new Date());
+        if(today){canvasRound(ctx,x+12,y+10,31,30,7);ctx.fillStyle='#296dd3';ctx.fill();}
+        ctx.fillStyle=today?'#fff':'#193758';ctx.font='700 18px "Figtree","Prompt",sans-serif';
+        ctx.fillText(String(day),x+20,y+32);
+        const lessons=(section.byDate.get(key)||[]).slice(section.page*6,section.page*6+6);
+        lessons.forEach((s,i)=>{
+          const itemTop=y+48+i*55;
+          const p=getPlan(s.planId),color=colorOf(p?.name),cancelled=statusCancelled(s.status);
+          canvasRound(ctx,x+8,itemTop,colW-16,49,7);
+          ctx.fillStyle=cancelled?'#eef2f6':color[1];ctx.fill();
+          ctx.fillStyle=cancelled?'#b0b9c5':color[0];ctx.fillRect(x+8,itemTop+7,4,35);
+          ctx.font='700 15px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+          ctx.fillStyle=cancelled?'#79889a':'#163e70';
+          const topText=`${s.start}–${s.end}  ${p?.name||'คอร์ส'}`;
+          ctx.fillText(canvasClipText(ctx,topText,colW-36),x+19,itemTop+19);
+          ctx.font='13px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+          ctx.fillStyle='#526d8b';
+          const bottomText=`${p?.group||''} · ${s.teacher}${s.room?' · '+s.room:''}${s.status==='done'?' ✓':''}${cancelled?' (ยกเลิก)':''}`;
+          ctx.fillText(canvasClipText(ctx,bottomText,colW-36),x+19,itemTop+38);
+        });
+      }
+      y+=h;
+    }
+    return top+total;
+  }
+  async function exportCalendarPages(sections,items,mainTitle,subtitle,filename) {
+    if(!sections.length)throw Error('ไม่มีช่วงเดือนให้ส่งออก');
+    await document.fonts.ready;
+    const perImage=5,totalFiles=Math.ceil(sections.length/perImage);
+    for(let index=0;index<totalFiles;index++) {
+      const part=sections.slice(index*perImage,(index+1)*perImage);
+      const headerH=227;
+      const height=headerH+part.reduce((a,sec)=>a+monthSectionHeight(sec).total+13,0)+78;
+      const canvas=document.createElement('canvas');canvas.width=1800;canvas.height=height;
+      const ctx=canvas.getContext('2d');if(!ctx)throw Error('เบราว์เซอร์ไม่รองรับ Canvas');
+      ctx.fillStyle='#fff';ctx.fillRect(0,0,1800,height);
+      ctx.fillStyle='#102a53';ctx.fillRect(0,0,1800,200);
+      ctx.fillStyle='#68a6ff';ctx.fillRect(0,200,1800,5);
+      ctx.fillStyle='#fff';ctx.font='800 30px "Figtree","Prompt",sans-serif';ctx.fillText('C-BRIGHT LANGUAGE SCHOOL',48,61);
+      ctx.font='700 36px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+      ctx.fillText(canvasClipText(ctx,mainTitle,1650),48,116);
+      ctx.fillStyle='#dbe9ff';ctx.font='20px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+      ctx.fillText(canvasClipText(ctx,subtitle,1690),48,161);
+      if(totalFiles>1)ctx.fillText(`ไฟล์ที่ ${index+1} / ${totalFiles}`,1500,61);
+      let y=headerH;
+      part.forEach(sec=>{y=renderCalendarSection(ctx,sec,y)+13;});
+      ctx.fillStyle='#eaf0f8';ctx.fillRect(0,height-66,1800,1);
+      ctx.fillStyle='#637992';ctx.font='16px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+      ctx.fillText(`C-Bright Language School • ปฏิทินภาพรวม • ส่งออกวันที่ ${prettyDate(dateKey(new Date()))}`,48,height-27);
+      const tail=totalFiles>1?`-part-${index+1}-of-${totalFiles}`:'';
+      await canvasDownload(canvas,`${filename}${tail}.jpg`);
+    }
+    notify(`ส่งออกปฏิทิน JPG สำเร็จ ${totalFiles} ไฟล์ · ${items.length} คาบเรียน`);
+  }
+  async function exportCalendarMonthJpg() {
+    const mm=month,yy=year,prefix=`${yy}-${pad(mm+1)}`;
+    const items=filteredLessons().filter(s=>s.date.slice(0,7)===prefix);
+    const filter=$('courseFilter').value;
+    const who=filter?label(getPlan(filter)):'ทุกคอร์ส / ทุกกลุ่ม';
+    const title=`ปฏิทินภาพรวมรายเดือน`;
+    const subtitle=`${who}  •  จำนวน ${items.length} คาบเรียน  •  ตามตัวกรองในหน้าเว็บไซต์`;
+    try {
+      await exportCalendarPages(calendarSections([[yy,mm]],items),items,title,subtitle,`C-Bright-Calendar-${prefix}`);
+    } catch(err){alert(`ไม่สามารถส่งออกปฏิทิน JPG ได้: ${err.message}`);}
+  }
+  async function exportCourseCalendarJpg() {
+    const p=getPlan(selectedPlanId);if(!p)return;
+    const items=lessonsFor(p.id);
+    const dates=items.map(s=>s.date).sort();
+    const from=dates[0]||dateKey(new Date()),to=dates.at(-1)||from;
+    const [fy,fm]=from.split('-').map(Number),[ty,tm]=to.split('-').map(Number);
+    const months=[];
+    for(let t=fy*12+fm-1;t<=ty*12+tm-1;t++) {
+      if(months.length>=60) {alert('คอร์สมีช่วงเวลาเกิน 5 ปี ไม่สามารถส่งออกปฏิทินทั้งหมดในครั้งเดียว');return;}
+      months.push([Math.floor(t/12),t%12]);
+    }
+    const safe=(p.name+'-'+p.group).replace(/[\\/:*?"<>|]/g,'-').replace(/\s+/g,'-').slice(0,65);
+    try {
+      await exportCalendarPages(calendarSections(months,items),items,
+        `ปฏิทินทั้งคอร์ส: ${p.name}`,
+        `กลุ่มเรียน: ${p.group}  •  ${p.targetHours||'—'} ชั่วโมง  •  ${items.length} คาบ  •  ห้องหลัก: ${p.room||'ไม่ระบุ'}`,
+        `C-Bright-Course-Calendar-${safe}-${dateKey(new Date())}`);
+    } catch(err){alert(`ไม่สามารถส่งออกปฏิทินทั้งคอร์สได้: ${err.message}`);}
+  }
+
+  // Offline JPG export: native canvas, no network/CDN or third-party libraries.
+  // The export includes every session of the selected course regardless of screen size.
+  function wrap(ctx,original,maxWidth) {
+    const src=String(original??'');if(!src)return ['—'];
+    const tokens=typeof Intl.Segmenter==='function'
+      ? [...new Intl.Segmenter('th',{granularity:'word'}).segment(src)].map(s=>s.segment)
+      : Array.from(src);
+    const lines=[];let line='';
+    for(let token of tokens) {
+      if(token.includes('\n')) token=token.replace(/\n/g,' ');
+      if(ctx.measureText(line+token).width<=maxWidth){line+=token;continue;}
+      if(line.trim()) {lines.push(line.trim());line='';}
+      if(ctx.measureText(token).width<=maxWidth){line=token;continue;}
+      for(const c of Array.from(token)){if(ctx.measureText(line+c).width>maxWidth&&line){lines.push(line.trim());line='';}line+=c;}
+    }
+    if(line.trim())lines.push(line.trim());return lines.length?lines:['—'];
+  }
+  function canvasDownload(canvas,name) {
+    return new Promise((resolve,reject)=>canvas.toBlob(blob=>{
+      if(!blob){reject(Error('สร้างไฟล์ JPG ไม่สำเร็จ'));return;}
+      download(blob,name);resolve();
+    },'image/jpeg',.94));
+  }
+  async function exportCourseJpg() {
+    const p=getPlan(selectedPlanId);if(!p)return;
+    const lessons=lessonsFor(p.id),target=Math.round(Number(p.targetHours)*60),used=activeMinutes(p.id),complete=lessons.filter(s=>s.status==='done').reduce((a,s)=>a+duration(s),0);
+    const columns=[
+      {x:55,width:68,header:'คาบ'},{x:139,width:200,header:'วัน / วันที่'},
+      {x:354,width:152,header:'เวลา'},{x:520,width:91,header:'ชม.'},
+      {x:625,width:248,header:'อาจารย์ผู้สอน'},{x:886,width:166,header:'ห้องเรียน'},
+      {x:1066,width:212,header:'สถานะ'},{x:1293,width:463,header:'หัวข้อเรียน / หมายเหตุ'}
+    ];
+    const maxRows=30,totalPages=Math.max(1,Math.ceil(lessons.length/maxRows));
+    try {
+      await document.fonts.ready;
+      for(let page=0;page<totalPages;page++) {
+        const list=lessons.slice(page*maxRows,(page+1)*maxRows),canvas=document.createElement('canvas');
+        canvas.width=1840;
+        const ctx=canvas.getContext('2d');if(!ctx)throw Error('Canvas unavailable');
+        ctx.font='21px "Prompt","Noto Sans Thai",Tahoma,sans-serif';
+        const rows=list.map((lesson,i)=>{
+          const vals=[String(page*maxRows+i+1),`${weekday(lesson.date)} ${prettyDate(lesson.date)}`,`${lesson.start}–${lesson.end}`,hourText(duration(lesson)),lesson.teacher,lesson.room||'—',displayStatus(lesson),lesson.notes||'—'];
+          const lines=vals.map((v,c)=>wrap(ctx,v,columns[c].width-20));
+          const height=Math.max(67,Math.max(...lines.map(l=>l.length))*29+20);
+          return {lines,height};
+        });
+        const tableY=297,tableHeadHeight=55;
+        const rowsHeight=rows.reduce((sum,r)=>sum+r.height,0);
+        canvas.height=tableY+tableHeadHeight+Math.max(rowsHeight,85)+81;
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+        ctx.fillStyle='#102a53';ctx.fillRect(0,0,canvas.width,191);
+        ctx.fillStyle='#67a5fa';ctx.fillRect(0,191,canvas.width,5);
+        ctx.fillStyle='#fff';ctx.font='700 30px "Figtree","Prompt",sans-serif';
+        ctx.fillText('C-BRIGHT LANGUAGE SCHOOL',50,53);
+        ctx.font='700 37px "Prompt","Noto Sans Thai",sans-serif';
+        ctx.fillText(`ตารางเรียนทั้งคอร์ส: ${p.name}`,50,113);
+        ctx.font='20px "Prompt","Noto Sans Thai",sans-serif';
+        ctx.fillText(`กลุ่มเรียน: ${p.group}     |     รูปแบบ: ${p.mode||'Onsite'}     |     ห้องเรียนหลัก: ${p.room||'ไม่ระบุ'}`,50,163);
+        ctx.fillStyle='#eaf2ff';ctx.fillRect(36,215,1768,65);
+        ctx.fillStyle='#184d90';ctx.font='700 21px "Prompt","Noto Sans Thai",sans-serif';
+        ctx.fillText(`ชั่วโมงทั้งคอร์ส: ${target?hourText(target):'ไม่กำหนด'} ชม.`,53,256);
+        ctx.fillText(`จัดตารางแล้ว: ${hourText(used)} ชม.`,631,256);
+        ctx.fillText(`เรียนแล้ว: ${hourText(complete)} ชม.`,1200,256);
+        ctx.fillStyle='#214d86';ctx.fillRect(36,tableY,1768,tableHeadHeight);
+        ctx.fillStyle='#fff';ctx.font='700 20px "Prompt","Noto Sans Thai",sans-serif';
+        columns.forEach(c=>ctx.fillText(c.header,c.x,tableY+34));
+        let y=tableY+tableHeadHeight;
+        ctx.font='20px "Prompt","Noto Sans Thai",sans-serif';
+        if(!rows.length){ctx.fillStyle='#667b95';ctx.fillText('ยังไม่มีคาบเรียนสำหรับคอร์สนี้',60,y+51);y+=85;}
+        rows.forEach((r,i)=>{
+          ctx.fillStyle=i%2===0?'#fff':'#f5f9ff';ctx.fillRect(36,y,1768,r.height);
+          ctx.strokeStyle='#d5e1ef';ctx.lineWidth=1;ctx.strokeRect(36,y,1768,r.height);
+          columns.slice(1).forEach(c=>{ctx.beginPath();ctx.moveTo(c.x-10,y);ctx.lineTo(c.x-10,y+r.height);ctx.stroke();});
+          ctx.fillStyle='#1e395f';
+          r.lines.forEach((ls,k)=>ls.forEach((line,lineIdx)=>ctx.fillText(line,columns[k].x,y+28+lineIdx*29)));
+          y+=r.height;
+        });
+        ctx.fillStyle='#667a95';ctx.font='16px "Prompt","Noto Sans Thai",sans-serif';
+        ctx.fillText(`C-Bright Language School  •  ข้อมูล ณ ${prettyDate(dateKey(new Date()))}`,48,canvas.height-28);
+        if(totalPages>1)ctx.fillText(`หน้า ${page+1} / ${totalPages}`,1550,canvas.height-28);
+        const safeName=(p.name+'-'+p.group).replace(/[\/:*?"<>|]/g,'-').replace(/\s+/g,'-').slice(0,65);
+        await canvasDownload(canvas,`C-Bright-${safeName}-${dateKey(now)}${totalPages>1?`-page-${page+1}`:''}.jpg`);
+      }
+      notify(`ส่งออกตารางเรียนเป็น JPG แล้ว ${totalPages} ไฟล์`);
+    } catch(err){alert(`ไม่สามารถสร้าง JPG ได้: ${err.message}`);}
+  }
+
+  document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>setPage(b.dataset.tab)));
+  document.querySelectorAll('[data-view]').forEach(b=>b.addEventListener('click',()=>{calendarMode=b.dataset.view;render();}));
+  $('prevMonth').onclick=()=>{month--;if(month<0){month=11;year--;}render();};
+  $('nextMonth').onclick=()=>{month++;if(month>11){month=0;year++;}render();};
+  $('todayBtn').onclick=()=>{month=now.getMonth();year=now.getFullYear();render();};
+  $('courseFilter').onchange=render;$('statusFilter').onchange=render;$('search').oninput=render;
+  $('addPlan').onclick=()=>showPlanDialog();$('quickAdd').onclick=()=>showLessonDialog();$('exportCsv').onclick=exportCsv;$('exportMonthJpg').onclick=exportMonthJpg;$('exportCalendarJpg').onclick=exportCalendarMonthJpg;
+  $('planForm').addEventListener('submit',savePlan);$('lessonForm').addEventListener('submit',saveLesson);$('repeatForm').addEventListener('submit',saveRepeat);
+  $('deleteLesson').onclick=removeLesson;$('previewRepeat').onclick=previewRepeat;
+  for(const name of ['lessonStart','lessonEnd'])$(name).addEventListener('input',updateDuration);
+  $('lessonPlan').addEventListener('change',()=>{const p=getPlan($('lessonPlan').value);$('lessonTeacher').value=p?.teacher||'';$('lessonRoom').value=p?.room||'';$('lessonMode').value=p?.mode||'Onsite';});
+  $('repeatForm').addEventListener('input',invalidatePreview);$('repeatForm').addEventListener('change',invalidatePreview);
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('[data-action],[data-close]');if(!b)return;
+    if(b.dataset.close){closeDialog(b.dataset.close);return;}
+    const action=b.dataset.action,ident=b.dataset.id;
+    if(action==='select-plan'){selectedPlanId=ident;render();}
+    if(action==='new-plan')showPlanDialog();
+    if(action==='edit-plan')showPlanDialog(selectedPlanId);
+    if(action==='delete-plan')removePlan();
+    if(action==='add-to-plan')showLessonDialog(null,selectedPlanId);
+    if(action==='add-on-date')showLessonDialog(null,null,b.dataset.date);
+    if(action==='edit-lesson')showLessonDialog(ident);
+    if(action==='repeat')showRepeatDialog();
+    if(action==='jpg-plan')exportCourseJpg();
+    if(action==='jpg-calendar-plan')exportCourseCalendarJpg();
+    if(action==='show-list'){calendarMode='list';render();}
+  });
+  storageLoad();render();
+})();
+
+</script>
+</body>
+</html>
